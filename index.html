@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="离线庭院方位记录与布局建议工具">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="overlay.css">
+  <title>庭院罗盘 · 庭院规划</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="庭院罗盘首页"><span class="brand-mark">☯</span><span>庭院罗盘<small>YARD COMPASS</small></span></a>
+      <span class="offline"><i></i>离线可用</span>
+    </header>
+    <main>
+      <section id="home" class="hero">
+        <div class="hero-copy"><p class="eyebrow">庭院规划 · 方位记录 · 布局灵感</p><h1>让院落，<br>回到恰好的方位。</h1><p class="intro">记录宅院与庭院格局，结合罗盘方位，整理水景、植物与空间布置建议。</p><button class="primary" id="newProject">创建庭院档案 <span>＋</span></button></div>
+        <div class="bagua-art" aria-label="八卦方位图"><div class="bagua-ring ring-one"></div><div class="bagua-ring ring-two"></div><div class="bagua-ring ring-three"></div><div class="bagua-lines"><b>☰</b><b>☲</b><b>☳</b><b>☴</b><b>☵</b><b>☶</b><b>☷</b><b>☱</b></div><div class="bagua-center">太极</div><span class="north-label">北 · N</span></div>
+      </section>
+      <section class="workspace">
+        <div class="section-heading"><div><p class="eyebrow">工作台</p><h2>庭院档案</h2></div><button class="text-button" id="importButton">导入备份</button><input id="importFile" type="file" accept="application/json" hidden></div>
+        <div id="projectList" class="project-grid"></div>
+        <div id="emptyState" class="empty-state"><span>⌂</span><h3>还没有庭院档案</h3><p>创建一份档案，开始记录宅院方位与布局。</p></div>
+      </section>
+    </main>
+    <footer>传统方位文化仅作规划参考 · 庭院实际设计请结合现场条件</footer>
+  </div>
+  <dialog id="projectDialog">
+    <form id="projectForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">新建档案</p><h2>宅院基本信息</h2></div><button type="button" class="close-button" id="closeDialog" aria-label="关闭">×</button></div>
+      <label>档案名称<input name="name" placeholder="例如：云栖别墅庭院" required></label>
+      <div class="form-row"><label>业主出生日期<input name="birth" type="date"></label><label>性别<select name="gender"><option value="">不填写</option><option>女</option><option>男</option><option>其他</option></select></label></div>
+      <div class="form-row"><label>房屋建成日期<input name="built" type="date"></label><label>首次入住日期<input name="moved" type="date"></label></div>
+      <div class="form-row"><label>庭院长（米）<input name="length" type="number" min="0" step="0.1" placeholder="可稍后填写"></label><label>庭院宽（米）<input name="width" type="number" min="0" step="0.1" placeholder="可稍后填写"></label></div>
+      <label>所在城市<input name="city" placeholder="选填，仅用于档案记录"></label>
+      <label>备注<textarea name="notes" rows="2" placeholder="院门、现有水池、植物等"></textarea></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelDialog">取消</button><button class="primary" type="submit">保存档案</button></div>
+    </form>
+  </dialog>
+  <dialog id="detailDialog"><div id="detailContent"></div></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
